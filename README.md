@@ -2,8 +2,6 @@
 
 [NIH BioArt Source](https://bioart.niaid.nih.gov/) の科学イラスト素材を自由に配置してプレゼン用スライド・図を作るローカルツール。Canva風にドラッグ&ドロップで素材を並べ、テキストを添えてPNG書き出しできる。
 
-> 操作方法の詳細は Obsidian Vault `個人開発/manuals/bioart-canvas.md` を参照。
-
 ## 使い方（開発者向け・要点）
 
 1. 初回のみ素材を取得する（既に取得済みなら不要）:
