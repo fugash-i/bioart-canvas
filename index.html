@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioArt Canvas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>BioArt Canvas</h1>
+      <span class="subtitle">NIH BioArt素材で図を自由レイアウト</span>
+    </div>
+    <div class="topbar-right">
+      <label class="btn" title="スライドサイズに合わせて背景色を変更">
+        背景
+        <input type="color" id="bgColorInput" value="#ffffff">
+      </label>
+      <button class="btn" id="addTextBtn">+ テキスト</button>
+      <button class="btn" id="addImageBtn">+ 画像</button>
+      <input type="file" id="addImageInput" accept="image/*,.svg" multiple hidden>
+      <div class="divider"></div>
+      <button class="btn" data-shape="arrow" title="矢印">→</button>
+      <button class="btn" data-shape="line" title="直線">―</button>
+      <button class="btn" data-shape="rect" title="四角形">▭</button>
+      <button class="btn" data-shape="circle" title="円">◯</button>
+      <div class="divider"></div>
+      <button class="btn" id="bringFrontBtn" title="最前面へ">最前面</button>
+      <button class="btn" id="sendBackBtn" title="最背面へ">最背面</button>
+      <button class="btn" id="duplicateBtn" title="複製 (Cmd/Ctrl+D)">複製</button>
+      <button class="btn danger" id="deleteBtn" title="削除 (Delete)">削除</button>
+      <div class="divider"></div>
+      <button class="btn" id="saveProjectBtn">保存</button>
+      <button class="btn" id="loadProjectBtn">読込</button>
+      <input type="file" id="loadProjectInput" accept="application/json" hidden>
+      <button class="btn primary" id="exportPngBtn">PNG書き出し</button>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <aside class="sidebar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="素材を検索 (英語)">
+      </div>
+      <div class="category-select">
+        <select id="categorySelect">
+          <option value="">すべてのカテゴリ</option>
+        </select>
+      </div>
+      <div class="asset-count" id="assetCount"></div>
+      <div class="asset-grid" id="assetGrid"></div>
+    </aside>
+
+    <main class="canvas-area">
+      <div class="slide-strip" id="slideStrip"></div>
+      <div class="canvas-wrap">
+        <canvas id="mainCanvas"></canvas>
+      </div>
+      <div class="hint">
+        素材をドラッグ&ドロップ、またはクリックでキャンバス中央に配置。手持ちの画像は「+ 画像」ボタンかキャンバスへの直接ドラッグ&ドロップで追加可能。矢印キーで微調整、Delete/Backspaceで削除。
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="assets/metadata.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
